@@ -1,1 +1,98 @@
 
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAS​​NAN AI</title>
+<style>
+body {
+  margin: 0;
+  background: #0b1020;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  text-align: center;
+  padding: 25px;
+  color: #42caff;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 15px;
+}
+#chat {
+  height: 55vh;
+  overflow-y: auto;
+  background: #17243a;
+  padding: 15px;
+  border-radius: 15px;
+}
+.msg {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  background: #29415f;
+}
+form {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+}
+button {
+  background: #168bd0;
+  color: white;
+  border: 0;
+  padding: 12px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>HAS​​NAN AI</h1>
+<p>Asisten AI buatan Indonesia 🇮🇩</p>
+</header>
+<main>
+<div id="chat">
+<div class="msg">Halo! Saya HASNAN AI. Selamat datang! 🤖</div>
+</div>
+<form id="form">
+<input id="pesan" placeholder="Tulis pesan..." required>
+<button>Kirim</button>
+</form>
+</main>
+<script>
+const form = document.getElementById("form");
+const chat = document.getElementById("chat");
+const pesan = document.getElementById("pesan");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+  const teks = pesan.value.trim();
+  if (!teks) return;
+
+  const user = document.createElement("div");
+  user.className = "msg";
+  user.textContent = "Kamu: " + teks;
+  chat.appendChild(user);
+
+  const bot = document.createElement("div");
+  bot.className = "msg";
+  bot.textContent = "HAS​​NAN AI: Pesan kamu sudah diterima! Otak AI akan kita sambungkan berikutnya.";
+  chat.appendChild(bot);
+
+  pesan.value = "";
+  chat.scrollTop = chat.scrollHeight;
+});
+</script>
+</body>
+</html>
